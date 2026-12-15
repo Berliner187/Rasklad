@@ -8,6 +8,7 @@ mkdir -p "$APP/Contents/MacOS"
 swiftc -O -swift-version 5 -o "$APP/Contents/MacOS/Rasklad" Sources/*.swift
 cp Info.plist "$APP/Contents/Info.plist"
 mkdir -p "$APP/Contents/Resources"
+cp Assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 if [ -d Flags ]; then cp -R Flags "$APP/Contents/Resources/Flags"; fi
 codesign --force --sign - "$APP"
 echo "Готово: $APP"
