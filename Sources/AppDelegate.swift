@@ -62,6 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         flagsItem.state = showFlags ? .on : .off
         menu.addItem(flagsItem)
         menu.addItem(.separator())
+        menu.addItem(action("О программе Rasklad", #selector(openAbout)))
         menu.addItem(NSMenuItem(title: "Выход", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -83,6 +84,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc func openSettings() { SettingsWindowController.shared.show() }
+
+    @objc func openAbout() { AboutWindowController.shared.show() }
 
     @objc func openKeyboardSettings() {
         let urls = ["x-apple.systempreferences:com.apple.Keyboard-Settings.extension",
